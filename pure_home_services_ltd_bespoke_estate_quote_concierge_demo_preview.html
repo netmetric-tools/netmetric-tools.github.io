@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pure Home Services Ltd — Bespoke Estate Quote Concierge (Demo Preview)</title>
+  <style>
+    :root {
+      --obsidian: #09090b;
+      --charcoal: #121216;
+      --charcoal-2: #18181f;
+      --charcoal-3: #20202a;
+      --gold: #d4af37;
+      --gold-light: #f3df9a;
+      --gold-deep: #9c7a1f;
+      --gold-soft: rgba(212, 175, 55, 0.12);
+      --gold-border: rgba(212, 175, 55, 0.34);
+      --ivory: #faf7f0;
+      --muted: #a7a399;
+      --subtle: #78746c;
+      --line: rgba(255, 255, 255, 0.09);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.12);
+      --radius: 20px;
+      --serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--sans);
+      background:
+        radial-gradient(ellipse 70% 40% at 50% -10%, rgba(212, 175, 55, 0.18), transparent 60%),
+        radial-gradient(circle at 12% 30%, rgba(212, 175, 55, 0.06), transparent 36%),
+        radial-gradient(circle at 88% 72%, rgba(212, 175, 55, 0.06), transparent 40%),
+        var(--obsidian);
+      color: var(--ivory);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Gold Ribbon */
+    .demo-ribbon {
+      background: linear-gradient(90deg, #1b160a, #2c230e, #1b160a);
+      border-bottom: 1px solid var(--gold-border);
+      color: var(--gold-light);
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+    }
+
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+
+    /* Couture Masthead */
+    .masthead {
+      border: 1px solid var(--gold-border);
+      background: linear-gradient(160deg, rgba(24, 24, 31, 0.96), rgba(11, 11, 14, 0.98));
+      border-radius: 26px;
+      padding: 32px 34px 28px;
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+    }
+
+    .masthead::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 35%, rgba(212, 175, 55, 0.06) 50%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .mast-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .crest-group {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .crest {
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(145deg, #272010, #12100a);
+      display: grid;
+      place-items: center;
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold-light);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+      flex-shrink: 0;
+    }
+
+    .kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .masthead h1 {
+      font-family: var(--serif);
+      font-size: clamp(28px, 3.6vw, 42px);
+      font-weight: 400;
+      letter-spacing: 0.015em;
+      color: var(--ivory);
+      line-height: 1.08;
+    }
+
+    .masthead h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .mast-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .seal-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .seal {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 14px;
+      padding: 10px 15px;
+      text-align: center;
+      min-width: 106px;
+    }
+
+    .seal strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1.1;
+    }
+
+    .seal span {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    /* Location Selector Strip */
+    .town-strip {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .town-label {
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .town-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .town-btn {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .town-btn:hover {
+      border-color: var(--gold-border);
+      color: var(--ivory);
+    }
+
+    .town-btn.active {
+      background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+      border-color: var(--gold-light);
+      color: #0b0904;
+      font-weight: 800;
+    }
+
+    /* Main Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(340px, 0.95fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      .ledger-col { position: static !important; }
+    }
+
+    .panel {
+      background: linear-gradient(180deg, var(--charcoal), #0f0f13);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42);
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sec-head h2 {
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 400;
+      color: var(--ivory);
+      letter-spacing: 0.01em;
+    }
+
+    .sec-head h2 span {
+      color: var(--gold);
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-right: 10px;
+    }
+
+    .sec-meta {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Service / Tier Cards */
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 700px) {
+      .service-grid { grid-template-columns: 1fr; }
+    }
+
+    .svc-card {
+      text-align: left;
+      background: var(--charcoal-2);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 18px 16px;
+      cursor: pointer;
+      color: var(--ivory);
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .svc-card:hover {
+      border-color: var(--gold-border);
+      transform: translateY(-2px);
+    }
+
+    .svc-card.active {
+      background: linear-gradient(155deg, rgba(212, 175, 55, 0.16), rgba(24, 24, 31, 0.96));
+      border-color: var(--gold);
+      box-shadow: 0 12px 28px rgba(212, 175, 55, 0.14);
+    }
+
+    .svc-kicker {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .svc-card h3 {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 400;
+      margin-bottom: 5px;
+      color: var(--ivory);
+    }
+
+    .svc-card p {
+      font-size: 12px;
+      color: var(--muted);
+      min-height: 36px;
+    }
+
+    .svc-from {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--gold-light);
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Property Type Pills */
+    .prop-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .prop-pills { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .prop-btn {
+      border: 1px solid var(--line);
+      background: var(--charcoal-2);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 11px 8px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .prop-btn.active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    /* Area Slider */
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .slider-head span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .slider-head strong {
+      font-family: var(--serif);
+      font-size: 24px;
+      color: var(--gold-light);
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: #2c2c38;
+      appearance: none;
+      -webkit-appearance: none;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      border: 3px solid var(--obsidian);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.55);
+      cursor: pointer;
+    }
+
+    .scale-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--subtle);
+      margin-top: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Room Counters */
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 680px) {
+      .rooms-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .room-box {
+      background: var(--charcoal-2);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 13px 12px;
+      text-align: center;
+    }
+
+    .room-box small {
+      display: block;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .room-box em {
+      display: block;
+      font-style: normal;
+      font-size: 10.5px;
+      color: var(--gold);
+      margin-bottom: 9px;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .stepper button {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-border);
+      background: transparent;
+      color: var(--gold-light);
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .stepper button:hover {
+      background: var(--gold);
+      color: #0b0904;
+    }
+
+    .stepper strong {
+      font-family: var(--serif);
+      font-size: 19px;
+      min-width: 18px;
+      color: var(--ivory);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Estate Add-Ons */
+    .addons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .addons-grid { grid-template-columns: 1fr; }
+    }
+
+    .addon-tile {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--charcoal-2);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 13px 15px;
+      text-align: left;
+      color: var(--ivory);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .addon-tile:hover { border-color: var(--gold-border); }
+
+    .addon-tile.active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .addon-tile strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .addon-tile small {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .addon-cost {
+      font-family: var(--serif);
+      font-size: 16px;
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+
+    /* Luxury Ledger Column */
+    .ledger-col {
+      position: sticky;
+      top: 18px;
+    }
+
+    .ledger-card {
+      border: 1px solid var(--gold);
+      background: linear-gradient(170deg, #1b170f 0%, #0d0d11 58%, #0a0a0d 100%);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 26px 68px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(212, 175, 55, 0.14);
+    }
+
+    .ledger-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .ledger-top h2 {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--ivory);
+    }
+
+    .guarantee-chip {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .quote-display {
+      border-top: 1px solid var(--gold-border);
+      border-bottom: 1px solid var(--gold-border);
+      padding: 18px 0;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .q-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .q-amount {
+      font-family: var(--serif);
+      font-size: 52px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: var(--ivory);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q-amount-old {
+      font-family: var(--serif);
+      font-size: 18px;
+      color: var(--subtle);
+      text-decoration: line-through;
+      margin-left: 8px;
+    }
+
+    .q-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 7px;
+    }
+
+    .ledger-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12.5px;
+      margin-bottom: 16px;
+    }
+
+    .l-row {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      gap: 8px;
+    }
+
+    .l-row strong {
+      color: var(--ivory);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .l-row.save { color: var(--emerald); }
+    .l-row.save strong { color: var(--emerald); }
+
+    .promo-wrap {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .promo-wrap input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--ivory);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      outline: none;
+    }
+
+    .promo-wrap input:focus { border-color: var(--gold); }
+
+    .promo-wrap button {
+      border: 1px solid var(--gold);
+      background: transparent;
+      color: var(--gold-light);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .promo-wrap button:hover {
+      background: var(--gold);
+      color: #0b0904;
+    }
+
+    .promo-msg {
+      font-size: 11px;
+      min-height: 16px;
+      margin-bottom: 12px;
+      color: var(--emerald);
+    }
+
+    .deposit-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .deposit-box strong { color: var(--gold-light); font-variant-numeric: tabular-nums; }
+
+    .btn-gold {
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: linear-gradient(135deg, #f3df9a 0%, #d4af37 52%, #b58d24 100%);
+      color: #0c0a04;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(212, 175, 55, 0.28);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-gold:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+    .btn-ghost {
+      width: 100%;
+      margin-top: 9px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ivory);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 11px;
+      border-radius: 11px;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover { border-color: var(--gold-border); }
+
+    .ledger-foot {
+      text-align: center;
+      font-size: 10.5px;
+      color: var(--subtle);
+      margin-top: 12px;
+      line-height: 1.45;
+    }
+
+    /* Local Showcase Strip */
+    .showcase {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .showcase { grid-template-columns: 1fr; }
+    }
+
+    .review-card {
+      background: var(--charcoal);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+
+    .rev-stars {
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      margin-bottom: 8px;
+    }
+
+    .review-card blockquote {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 14.5px;
+      color: var(--ivory);
+      line-height: 1.48;
+      margin-bottom: 10px;
+    }
+
+    .rev-author {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 5, 7, 0.8);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-bg.open { display: flex; }
+
+    .modal-box {
+      background: linear-gradient(180deg, #16151b, #0e0e12);
+      border: 1px solid var(--gold-border);
+      border-radius: 20px;
+      max-width: 480px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .m-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .m-head h3 {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--gold-light);
+    }
+
+    .x-btn { border: 0; background: none; color: var(--muted); font-size: 22px; cursor: pointer; }
+    .m-sub { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+
+    .pre-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      white-space: pre-wrap;
+      color: var(--ivory);
+      margin-bottom: 12px;
+    }
+
+    .f-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 460px) { .f-grid { grid-template-columns: 1fr; } }
+
+    .f-grid input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 11px;
+      color: var(--ivory);
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    .f-grid input:focus { border-color: var(--gold); }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+    .consent {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .consent input { margin-top: 2px; accent-color: var(--gold); }
+    .err { color: #f87171; font-size: 11.5px; min-height: 16px; margin-bottom: 8px; }
+
+    .ok-msg {
+      display: none;
+      margin-top: 10px;
+      background: var(--emerald-soft);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--emerald);
+      font-size: 12px;
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: #1a160c;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 70;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="demo-ribbon">
+    Bespoke Demo Preview Crafted by NetMetric for Pure Home Services Ltd • Illustrative Sample Pricing (£ GBP)
+  </div>
+
+  <div class="wrap">
+    <header class="masthead">
+      <div class="mast-top">
+        <div class="crest-group">
+          <div class="crest">PH</div>
+          <div>
+            <div class="kicker">London • Surrey • Essex</div>
+            <h1>Pure Home <em>Services</em></h1>
+            <div class="mast-meta">Guildford GU2 9RZ • 7 Days, 8am–8pm • +44 7447 956806 • Licensed &amp; Insured Teams</div>
+          </div>
+        </div>
+
+        <div class="seal-group">
+          <div class="seal"><strong>4.5 ★</strong><span>73 Reviews</span></div>
+          <div class="seal"><strong>Fixed</strong><span>No Surprises</span></div>
+          <div class="seal"><strong>7 Days</strong><span>8am – 8pm</span></div>
+        </div>
+      </div>
+
+      <div class="town-strip">
+        <span class="town-label">Select Service Area</span>
+        <div class="town-pills" id="townPills"></div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <div>
+        <section class="panel">
+          <div class="sec-head">
+            <h2><span>01</span> Curated Service Tier</h2>
+            <span class="sec-meta" id="townEcho">Chelsea, London</span>
+          </div>
+          <div class="service-grid" id="serviceGrid"></div>
+        </section>
+
+        <section class="panel">
+          <div class="sec-head">
+            <h2><span>02</span> Residence Architecture</h2>
+            <span class="sec-meta">Exact room sizing</span>
+          </div>
+
+          <div class="prop-pills" id="propPills"></div>
+
+          <div class="slider-head">
+            <span>Estimated Internal Floor Area</span>
+            <strong id="areaVal">1,250 sq ft</strong>
+          </div>
+          <input id="areaRange" type="range" min="450" max="4200" step="50" value="1250" aria-label="Internal floor area in square feet" />
+          <div class="scale-row">
+            <span>450 sq ft (Studio)</span>
+            <span>2,200 sq ft (Family Home)</span>
+            <span>4,200 sq ft (Estate)</span>
+          </div>
+
+          <div class="rooms-grid">
+            <div class="room-box">
+              <small>Bedrooms</small>
+              <em>+£22 each</em>
+              <div class="stepper">
+                <button type="button" data-r="beds" data-d="-1" aria-label="Decrease bedrooms">−</button>
+                <strong id="bedsVal">3</strong>
+                <button type="button" data-r="beds" data-d="1" aria-label="Increase bedrooms">+</button>
+              </div>
+            </div>
+            <div class="room-box">
+              <small>Bathrooms</small>
+              <em>+£28 each</em>
+              <div class="stepper">
+                <button type="button" data-r="baths" data-d="-1" aria-label="Decrease bathrooms">−</button>
+                <strong id="bathsVal">2</strong>
+                <button type="button" data-r="baths" data-d="1" aria-label="Increase bathrooms">+</button>
+              </div>
+            </div>
+            <div class="room-box">
+              <small>Kitchens</small>
+              <em>+£34 each</em>
+              <div class="stepper">
+                <button type="button" data-r="kitchens" data-d="-1" aria-label="Decrease kitchens">−</button>
+                <strong id="kitchensVal">1</strong>
+                <button type="button" data-r="kitchens" data-d="1" aria-label="Increase kitchens">+</button>
+              </div>
+            </div>
+            <div class="room-box">
+              <small>Receptions</small>
+              <em>+£18 each</em>
+              <div class="stepper">
+                <button type="button" data-r="receptions" data-d="-1" aria-label="Decrease receptions">−</button>
+                <strong id="receptionsVal">1</strong>
+                <button type="button" data-r="receptions" data-d="1" aria-label="Increase receptions">+</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="sec-head">
+            <h2><span>03</span> Specialist Finishing Touches</h2>
+            <span class="sec-meta" id="addonCountLabel">2 selected</span>
+          </div>
+          <div class="addons-grid" id="addonGrid"></div>
+        </section>
+      </div>
+
+      <!-- Champagne Gold Ledger -->
+      <aside class="ledger-col">
+        <div class="ledger-card">
+          <div class="ledger-top">
+            <h2>Your Valuation</h2>
+            <span class="guarantee-chip">Fixed-Price Seal</span>
+          </div>
+
+          <div class="quote-display">
+            <div class="q-eyebrow" id="quoteEyebrow">Deep Cleaning • Chelsea</div>
+            <div>
+              <span class="q-amount" id="quoteTotal">£368</span>
+              <span class="q-amount-old" id="quoteOld" style="display:none;">£409</span>
+            </div>
+            <div class="q-sub" id="quoteTime">Estimated team duration: ~5.2 hours</div>
+          </div>
+
+          <div class="ledger-rows" id="ledgerRows"></div>
+
+          <div class="promo-wrap">
+            <input id="promoInput" type="text" placeholder="Privilege code (try PURE10)" autocomplete="off" />
+            <button type="button" id="applyPromo">Apply</button>
+          </div>
+          <div class="promo-msg" id="promoMsg"></div>
+
+          <div class="deposit-box">
+            <span>Optional 20% Booking Hold</span>
+            <strong id="depositVal">£74</strong>
+          </div>
+
+          <button type="button" class="btn-gold" id="openModalBtn">Reserve Fixed Quote</button>
+          <button type="button" class="btn-ghost" id="copyBtn">Copy Itemised Ledger</button>
+
+          <p class="ledger-foot">
+            Illustrative sample £ rates • Final fixed quote honoured by Pure Home Services Ltd.<br />
+            Crafted by NetMetric • Zero monthly hosting fees.
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <section class="showcase">
+      <article class="review-card">
+        <div class="rev-stars">★ ★ ★ ★ ★</div>
+        <blockquote>“Booked ahead of completion day. Skirting boards, oven and inside windows looked showroom-fresh. Quote honoured to the penny.”</blockquote>
+        <div class="rev-author">Daniel P. • End of Tenancy, Woking</div>
+      </article>
+      <article class="review-card">
+        <div class="rev-stars">★ ★ ★ ★ ★</div>
+        <blockquote>“Carpet extraction on a Victorian wool runner I’d nearly written off. Lifted years of shading without a fibre out of place.”</blockquote>
+        <div class="rev-author">Sophie R. • Carpet Care, Richmond</div>
+      </article>
+      <article class="review-card">
+        <div class="rev-stars">★ ★ ★ ★ ★</div>
+        <blockquote>“Three-bed end-of-tenancy. Got the full deposit back from the agency with zero deductions. The oven alone looked brand new.”</blockquote>
+        <div class="rev-author">Marcus L. • Guildford, Surrey</div>
+      </article>
+    </section>
+  </div>
+
+  <!-- Concierge Modal -->
+  <div class="modal-bg" id="conciergeModal" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+    <div class="modal-box">
+      <div class="m-head">
+        <h3 id="cTitle">Concierge Reservation</h3>
+        <button type="button" class="x-btn" id="closeModal" aria-label="Close">×</button>
+      </div>
+      <p class="m-sub">On the live website, bookings route directly to <strong>info@purehomeservices.co.uk</strong> and/or Google Sheets.</p>
+      <div class="pre-box" id="modalPre"></div>
+      <form id="conciergeForm" novalidate>
+        <div class="hp" aria-hidden="true">
+          <label for="hpBox">Leave blank</label>
+          <input id="hpBox" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <div class="f-grid">
+          <input id="uName" type="text" placeholder="Full Name" required />
+          <input id="uPost" type="text" placeholder="Postcode (e.g. GU2 9RZ)" required />
+          <input id="uEmail" type="email" placeholder="Email Address" required />
+          <input id="uPhone" type="tel" placeholder="Mobile / WhatsApp" />
+        </div>
+        <label class="consent">
+          <input id="uConsent" type="checkbox" required />
+          <span>I agree to be contacted by Pure Home Services Ltd regarding this fixed-quote enquiry (UK GDPR). Demo stores zero data.</span>
+        </label>
+        <div class="err" id="fErr"></div>
+        <button type="submit" class="btn-gold">Submit Enquiry (Demo)</button>
+        <div class="ok-msg" id="fOk">Demo validated! No personal details are stored or transmitted.</div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const TOWNS = [
+      { name: "Chelsea", region: "London", adj: 15 },
+      { name: "Richmond", region: "London", adj: 10 },
+      { name: "Kingston", region: "London", adj: 5 },
+      { name: "Guildford", region: "Surrey", adj: 0 },
+      { name: "Woking", region: "Surrey", adj: 0 },
+      { name: "Camberley", region: "Surrey", adj: 0 },
+      { name: "Reigate", region: "Surrey", adj: 0 }
+    ];
+
+    const SERVICES = [
+      { id: "deep", kicker: "Signature Reset", name: "Deep Cleaning", desc: "Top-to-bottom kitchen, bath & skirting detail.", base: 145, perSqft: 0.055, hrs: 3.0 },
+      { id: "eot", kicker: "Deposit Safe", name: "End of Tenancy", desc: "Inventory-ready handback standard with oven care.", base: 195, perSqft: 0.072, hrs: 4.5 },
+      { id: "airbnb", kicker: "Host Turnaround", name: "Airbnb & Short-Let", desc: "Crisp guest reset for London & Surrey hosts.", base: 115, perSqft: 0.048, hrs: 2.3 }
+    ];
+
+    const PROPERTIES = [
+      { id: "flat", label: "Flat / Apartment", mult: 1.0 },
+      { id: "townhouse", label: "Townhouse", mult: 1.08 },
+      { id: "detached", label: "Detached Home", mult: 1.15 },
+      { id: "office", label: "Commercial Suite", mult: 1.12 }
+    ];
+
+    const ADDONS = [
+      { id: "carpet", name: "Victorian Wool Carpet Care", sub: "Deep fibre extraction", price: 58, hrs: 0.9 },
+      { id: "oven", name: "Double Oven Revival", sub: "Grease-free showroom finish", price: 48, hrs: 0.8 },
+      { id: "fridge", name: "Inside Fridge & Wine Cooler", sub: "Sanitised shelves & seals", price: 32, hrs: 0.4 },
+      { id: "glass", name: "Internal Windows & Frames", sub: "French doors & sills", price: 44, hrs: 0.7 },
+      { id: "patio", name: "Garden / Patio Tidy", sub: "Exterior sweep & refresh", price: 55, hrs: 0.9 },
+      { id: "urgent", name: "Priority 48-Hr Dispatch", sub: "Dedicated 2-person crew", price: 38, hrs: 0 }
+    ];
+
+    const state = {
+      town: "Chelsea",
+      serviceId: "deep",
+      propId: "townhouse",
+      area: 1250,
+      beds: 3,
+      baths: 2,
+      kitchens: 1,
+      receptions: 1,
+      addons: new Set(["carpet", "oven"]),
+      promoApplied: false
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function gbp(n) {
+      return "£" + Math.round(n).toLocaleString("en-GB");
+    }
+
+    function toast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toast._id);
+      toast._id = setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
+    function calc() {
+      const town = TOWNS.find((t) => t.name === state.town) || TOWNS[0];
+      const svc = SERVICES.find((s) => s.id === state.serviceId) || SERVICES[0];
+      const prop = PROPERTIES.find((p) => p.id === state.propId) || PROPERTIES[0];
+
+      const extraSqft = Math.max(0, state.area - 450);
+      const baseCost = (svc.base + extraSqft * svc.perSqft) * prop.mult;
+      const roomCost = state.beds * 22 + state.baths * 28 + state.kitchens * 34 + state.receptions * 18;
+      let addonCost = 0;
+      let addonHrs = 0;
+      const addonNames = [];
+      ADDONS.forEach((a) => {
+        if (state.addons.has(a.id)) {
+          addonCost += a.price;
+          addonHrs += a.hrs;
+          addonNames.push(a.name);
+        }
+      });
+
+      const subtotal = baseCost + roomCost + addonCost + town.adj;
+      const discount = state.promoApplied ? subtotal * 0.10 : 0;
+      const total = Math.max(0, subtotal - discount);
+      const deposit = total * 0.20;
+      const hrs = svc.hrs + extraSqft / 850 + state.beds * 0.35 + state.baths * 0.4 + state.kitchens * 0.45 + addonHrs;
+
+      return { town, svc, prop, baseCost, roomCost, addonCost, addonNames, subtotal, discount, total, deposit, hrs };
+    }
+
+    function summaryText(c) {
+      const ext = c.addonNames.length ? c.addonNames.join(", ") : "None";
+      const disc = state.promoApplied ? `\nPrivilege Code (PURE10): -${gbp(c.discount)}` : "";
+      return `Pure Home Services Ltd — Bespoke Quote
+Area: ${c.town.name}, ${c.town.region}
+Service: ${c.svc.name} (${c.prop.label})
+Size: ${state.area.toLocaleString("en-GB")} sq ft • ${state.beds} bed, ${state.baths} bath, ${state.kitchens} kit, ${state.receptions} rec
+Finishing Touches: ${ext}${disc}
+Fixed Estimate: ${gbp(c.total)} (est. ~${c.hrs.toFixed(1)} hrs)
+Optional 20% Hold: ${gbp(c.deposit)}`;
+    }
+
+    function render() {
+      $("townPills").innerHTML = TOWNS.map((t) => `
+        <button type="button" class="town-btn ${state.town === t.name ? "active" : ""}" data-town="${t.name}">${t.name}</button>
+      `).join("");
+
+      $("townPills").querySelectorAll("[data-town]").forEach((b) => {
+        b.addEventListener("click", () => { state.town = b.dataset.town; render(); });
+      });
+
+      $("serviceGrid").innerHTML = SERVICES.map((s) => `
+        <button type="button" class="svc-card ${state.serviceId === s.id ? "active" : ""}" data-svc="${s.id}">
+          <span class="svc-kicker">${s.kicker}</span>
+          <h3>${s.name}</h3>
+          <p>${s.desc}</p>
+          <div class="svc-from"><span>From £${s.base}</span><span>${state.serviceId === s.id ? "Selected" : "Select →"}</span></div>
+        </button>
+      `).join("");
+
+      $("serviceGrid").querySelectorAll("[data-svc]").forEach((b) => {
+        b.addEventListener("click", () => { state.serviceId = b.dataset.svc; render(); });
+      });
+
+      $("propPills").innerHTML = PROPERTIES.map((p) => `
+        <button type="button" class="prop-btn ${state.propId === p.id ? "active" : ""}" data-prop="${p.id}">${p.label}</button>
+      `).join("");
+
+      $("propPills").querySelectorAll("[data-prop]").forEach((b) => {
+        b.addEventListener("click", () => { state.propId = b.dataset.prop; render(); });
+      });
+
+      $("addonGrid").innerHTML = ADDONS.map((a) => {
+        const active = state.addons.has(a.id);
+        return `
+          <button type="button" class="addon-tile ${active ? "active" : ""}" data-add="${a.id}">
+            <span><strong>${active ? "✓ " : ""}${a.name}</strong><small>${a.sub}</small></span>
+            <span class="addon-cost">+£${a.price}</span>
+          </button>
+        `;
+      }).join("");
+
+      $("addonGrid").querySelectorAll("[data-add]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const id = b.dataset.add;
+          if (state.addons.has(id)) state.addons.delete(id);
+          else state.addons.add(id);
+          render();
+        });
+      });
+
+      const c = calc();
+      $("townEcho").textContent = `${c.town.name}, ${c.town.region}`;
+      $("areaVal").textContent = `${state.area.toLocaleString("en-GB")} sq ft`;
+      $("areaRange").value = state.area;
+      $("bedsVal").textContent = state.beds;
+      $("bathsVal").textContent = state.baths;
+      $("kitchensVal").textContent = state.kitchens;
+      $("receptionsVal").textContent = state.receptions;
+      $("addonCountLabel").textContent = `${state.addons.size} selected`;
+
+      $("quoteEyebrow").textContent = `${c.svc.name} • ${c.town.name}`;
+      $("quoteTotal").textContent = gbp(c.total);
+      if (state.promoApplied) {
+        $("quoteOld").textContent = gbp(c.subtotal);
+        $("quoteOld").style.display = "inline";
+      } else {
+        $("quoteOld").style.display = "none";
+      }
+      $("quoteTime").textContent = `Estimated team duration: ~${c.hrs.toFixed(1)} hours`;
+      $("depositVal").textContent = gbp(c.deposit);
+
+      const rows = [
+        `<div class="l-row"><span>${c.svc.name} &amp; area</span><strong>${gbp(c.baseCost)}</strong></div>`,
+        `<div class="l-row"><span>Rooms (${state.beds}bd, ${state.baths}ba, ${state.kitchens}kt, ${state.receptions}rc)</span><strong>${gbp(c.roomCost)}</strong></div>`,
+        `<div class="l-row"><span>Finishing touches (${state.addons.size})</span><strong>${gbp(c.addonCost)}</strong></div>`
+      ];
+      if (c.town.adj > 0) {
+        rows.push(`<div class="l-row"><span>${c.town.name} dispatch tier</span><strong>+${gbp(c.town.adj)}</strong></div>`);
+      }
+      if (state.promoApplied) {
+        rows.push(`<div class="l-row save"><span>Privilege code (PURE10)</span><strong>−${gbp(c.discount)}</strong></div>`);
+      }
+      $("ledgerRows").innerHTML = rows.join("");
+      $("modalPre").textContent = summaryText(c);
+    }
+
+    $("areaRange").addEventListener("input", (e) => { state.area = Number(e.target.value); render(); });
+
+    document.querySelectorAll("[data-r]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const k = b.dataset.r;
+        const min = k === "kitchens" ? 1 : 0;
+        state[k] = Math.min(8, Math.max(min, state[k] + Number(b.dataset.d)));
+        render();
+      });
+    });
+
+    $("applyPromo").addEventListener("click", () => {
+      const code = $("promoInput").value.trim().toUpperCase();
+      if (code === "PURE10") {
+        state.promoApplied = true;
+        $("promoMsg").style.color = "#34d399";
+        $("promoMsg").textContent = "PURE10 applied — 10% welcome reduction granted.";
+      } else if (!code) {
+        state.promoApplied = false;
+        $("promoMsg").textContent = "";
+      } else {
+        state.promoApplied = false;
+        $("promoMsg").style.color = "#f87171";
+        $("promoMsg").textContent = "Code not recognised. Try PURE10.";
+      }
+      render();
+    });
+
+    $("copyBtn").addEventListener("click", () => {
+      const txt = summaryText(calc());
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => toast("Itemised ledger copied.")).catch(() => toast("Open reservation to copy."));
+      } else {
+        toast("Open reservation to copy.");
+      }
+    });
+
+    $("openModalBtn").addEventListener("click", () => {
+      $("fErr").textContent = "";
+      $("fOk").style.display = "none";
+      $("conciergeModal").classList.add("open");
+    });
+
+    $("closeModal").addEventListener("click", () => $("conciergeModal").classList.remove("open"));
+    $("conciergeModal").addEventListener("click", (e) => { if (e.target === $("conciergeModal")) $("conciergeModal").classList.remove("open"); });
+
+    $("conciergeForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if ($("hpBox").value.trim() !== "") return;
+      const n = $("uName").value.trim();
+      const p = $("uPost").value.trim();
+      const em = $("uEmail").value.trim();
+      const ok = $("uConsent").checked;
+      if (!n || !p) { $("fErr").textContent = "Please enter your name and postcode."; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { $("fErr").textContent = "Please enter a valid email address."; return; }
+      if (!ok) { $("fErr").textContent = "Please tick the UK GDPR consent checkbox."; return; }
+      $("fErr").textContent = "";
+      $("fOk").style.display = "block";
+      toast("Reservation validated (demo).");
+    });
+
+    render();
+  </script>
+</body>
+</html>

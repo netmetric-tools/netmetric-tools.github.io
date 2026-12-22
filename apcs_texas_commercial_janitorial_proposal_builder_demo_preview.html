@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APCS Texas — Commercial Janitorial Proposal Builder (Demo Preview)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --paper: #ffffff;
+      --sub: #f8fafc;
+      --slate-950: #0b1220;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --line: #dbe4ee;
+      --line-strong: #c2cfe0;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --green: #047857;
+      --green-soft: #ecfdf5;
+      --green-border: #a7f3d0;
+      --amber: #b45309;
+      --shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background:
+        linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+        var(--bg);
+      background-size: 28px 28px;
+      color: var(--slate-900);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    .demo-strip {
+      background: var(--slate-950);
+      color: #f8fafc;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+    }
+
+    .demo-strip span { color: #60a5fa; }
+
+    .shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 20px 44px;
+    }
+
+    /* Executive Top Navigation Header */
+    .exec-head {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .apcs-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--slate-950), var(--blue));
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .exec-head h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--slate-950);
+    }
+
+    .exec-meta {
+      font-size: 12px;
+      color: var(--slate-500);
+      margin-top: 2px;
+    }
+
+    .hub-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hub-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate-500);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-right: 4px;
+    }
+
+    .hub-btn {
+      border: 1px solid var(--line-strong);
+      background: var(--sub);
+      color: var(--slate-600);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .hub-btn.active {
+      background: var(--slate-950);
+      border-color: var(--slate-950);
+      color: #ffffff;
+    }
+
+    /* Live KPI Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 820px) {
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .kpi-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-card.highlight {
+      background: linear-gradient(135deg, var(--slate-950), #172554);
+      border-color: #1e3a8a;
+      color: #ffffff;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate-500);
+      margin-bottom: 4px;
+    }
+
+    .kpi-card.highlight .kpi-label { color: #93c5fd; }
+
+    .kpi-val {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--slate-950);
+      line-height: 1.1;
+    }
+
+    .kpi-card.highlight .kpi-val { color: #ffffff; }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--slate-500);
+      margin-top: 3px;
+    }
+
+    .kpi-card.highlight .kpi-sub { color: #cbd5e1; }
+
+    /* Main Workspace Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(340px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: 1fr; }
+      .proposal-col { position: static !important; }
+    }
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-head h2 {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate-900);
+    }
+
+    .panel-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* Facility Cards */
+    .facility-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    @media (max-width: 720px) {
+      .facility-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .fac-btn {
+      border: 1.5px solid var(--line);
+      background: var(--sub);
+      border-radius: 11px;
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      color: var(--slate-600);
+    }
+
+    .fac-btn:hover { border-color: var(--line-strong); color: var(--slate-900); }
+
+    .fac-btn.active {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      color: var(--blue);
+      box-shadow: inset 0 0 0 1px var(--blue);
+    }
+
+    .fac-icon {
+      display: block;
+      width: 22px;
+      height: 22px;
+      margin: 0 auto 6px;
+      stroke: currentColor;
+    }
+
+    .fac-btn strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--slate-900);
+      line-height: 1.2;
+    }
+
+    .fac-btn.active strong { color: var(--blue); }
+
+    .fac-btn small {
+      display: block;
+      font-size: 10px;
+      color: var(--slate-500);
+      margin-top: 2px;
+    }
+
+    /* Sliders & Steppers */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    @media (max-width: 640px) {
+      .spec-grid { grid-template-columns: 1fr; }
+    }
+
+    .range-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
+    .range-top span { font-size: 13px; font-weight: 600; color: var(--slate-600); }
+
+    .range-top strong {
+      font-size: 18px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--blue);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      appearance: none;
+      -webkit-appearance: none;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--blue);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.35);
+    }
+
+    .range-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--slate-500);
+      margin-top: 5px;
+    }
+
+    .stepper-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mini-step {
+      background: var(--sub);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mini-step span {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--slate-600);
+    }
+
+    .ctrl {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .ctrl button {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--line-strong);
+      background: #ffffff;
+      color: var(--slate-900);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .ctrl strong {
+      min-width: 16px;
+      text-align: center;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Day-of-Week Schedule Matrix */
+    .day-row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .day-btn {
+      border: 1.5px solid var(--line);
+      background: var(--sub);
+      color: var(--slate-600);
+      border-radius: 10px;
+      padding: 11px 4px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .day-btn.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(29, 78, 216, 0.24);
+    }
+
+    .schedule-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--slate-600);
+    }
+
+    .preset-links {
+      display: flex;
+      gap: 6px;
+    }
+
+    .preset-chip {
+      border: 1px solid var(--line-strong);
+      background: #ffffff;
+      color: var(--slate-600);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .preset-chip:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* Commercial Scope & Green Banner */
+    .green-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      color: var(--green);
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .scope-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    @media (max-width: 580px) {
+      .scope-grid { grid-template-columns: 1fr; }
+    }
+
+    .scope-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--sub);
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.14s ease;
+    }
+
+    .scope-item.active {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .scope-item strong { font-size: 12.5px; color: var(--slate-900); display: block; }
+    .scope-item small { font-size: 10.5px; color: var(--slate-500); display: block; }
+    .scope-price { font-size: 12px; font-weight: 800; color: var(--blue); white-space: nowrap; }
+
+    /* Right Proposal Column */
+    .proposal-col {
+      position: sticky;
+      top: 16px;
+    }
+
+    .term-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: var(--sub);
+      border: 1px solid var(--line);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .term-btn {
+      border: 0;
+      background: transparent;
+      color: var(--slate-600);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 7px 6px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .term-btn.active {
+      background: var(--slate-950);
+      color: #ffffff;
+    }
+
+    /* Stacked Cost Bar */
+    .chart-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate-500);
+      margin-bottom: 6px;
+    }
+
+    .stacked-bar {
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: #e2e8f0;
+      margin-bottom: 10px;
+    }
+
+    .seg-core { background: #1d4ed8; transition: width 0.25s ease; }
+    .seg-rest { background: #0f172a; transition: width 0.25s ease; }
+    .seg-add { background: #10b981; transition: width 0.25s ease; }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--slate-600);
+      margin-bottom: 14px;
+    }
+
+    .legend-row i {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      margin-right: 4px;
+    }
+
+    .line-table {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 0;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+    }
+
+    .lt-row {
+      display: flex;
+      justify-content: space-between;
+      color: var(--slate-600);
+    }
+
+    .lt-row strong {
+      color: var(--slate-950);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lt-row.green { color: var(--green); font-weight: 700; }
+    .lt-row.green strong { color: var(--green); }
+
+    .grand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+    }
+
+    .grand-row span { font-size: 13px; font-weight: 700; color: var(--slate-600); }
+    .grand-row strong {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--slate-950);
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: 0;
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+
+    .btn-primary:hover { background: #1e40af; }
+
+    .btn-outline {
+      width: 100%;
+      border: 1.5px solid var(--line-strong);
+      background: #ffffff;
+      color: var(--slate-900);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .btn-outline:hover { background: var(--sub); }
+
+    .prop-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--slate-500);
+      margin-top: 10px;
+      line-height: 1.4;
+    }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 18, 32, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-bg.open { display: flex; }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 500px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.3);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .m-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .m-head h3 { font-size: 18px; font-weight: 800; color: var(--slate-950); }
+    .x-btn { border: 0; background: none; font-size: 22px; color: var(--slate-500); cursor: pointer; }
+    .m-sub { font-size: 12px; color: var(--slate-500); margin-bottom: 12px; }
+
+    .pre-box {
+      background: var(--sub);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      white-space: pre-wrap;
+      margin-bottom: 12px;
+      color: var(--slate-900);
+    }
+
+    .f-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 480px) { .f-grid { grid-template-columns: 1fr; } }
+
+    .f-grid input {
+      width: 100%;
+      border: 1.5px solid var(--line-strong);
+      border-radius: 9px;
+      padding: 10px;
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    .f-grid input:focus { border-color: var(--blue); }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+    .consent {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      font-size: 11.5px;
+      color: var(--slate-600);
+      margin-bottom: 8px;
+    }
+
+    .consent input { margin-top: 2px; accent-color: var(--blue); }
+    .err { color: #dc2626; font-size: 11.5px; min-height: 15px; margin-bottom: 8px; }
+
+    .ok-msg {
+      display: none;
+      margin-top: 10px;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px;
+      border-radius: 9px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: var(--slate-950);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 70;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="demo-strip">
+    Demo preview prepared by NetMetric for <span>Austin Professional Cleaning Services (APCS)</span> • Illustrative sample B2B pricing ($ USD)
+  </div>
+
+  <div class="shell">
+    <header class="exec-head">
+      <div class="brand-row">
+        <div class="apcs-mark">APCS</div>
+        <div>
+          <h1>Austin Professional Cleaning Services</h1>
+          <div class="exec-meta" id="hubMeta">Commercial Janitorial Proposal Builder • 4.8★ (51 reviews) • Austin Hub: (512) 269-5389</div>
+        </div>
+      </div>
+
+      <div class="hub-controls">
+        <span class="hub-label">Texas Hub:</span>
+        <button type="button" class="hub-btn active" data-hub="Austin">Austin</button>
+        <button type="button" class="hub-btn" data-hub="Houston">Houston</button>
+        <button type="button" class="hub-btn" data-hub="Dallas">Dallas</button>
+        <button type="button" class="hub-btn" data-hub="San Antonio">San Antonio</button>
+      </div>
+    </header>
+
+    <!-- Live Executive KPIs -->
+    <section class="kpi-strip">
+      <div class="kpi-card highlight">
+        <div class="kpi-label">Est. Monthly Retainer</div>
+        <div class="kpi-val" id="kpiMonthly">$2,184</div>
+        <div class="kpi-sub" id="kpiVisits">13 visits / mo (3×/wk)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Cost Per Visit</div>
+        <div class="kpi-val" id="kpiVisit">$168</div>
+        <div class="kpi-sub" id="kpiSqftRate">$0.27 / sq ft / mo</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Est. Labor / Month</div>
+        <div class="kpi-val" id="kpiHours">54 hrs</div>
+        <div class="kpi-sub" id="kpiCrew">Recommended crew: 2 cleaners</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Green Cleaning Status</div>
+        <div class="kpi-val" style="color:var(--green);">Included</div>
+        <div class="kpi-sub">Eco-friendly products at $0 extra</div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <div>
+        <!-- Facility Type -->
+        <section class="panel">
+          <div class="panel-head">
+            <h2>1. Facility Profile</h2>
+            <span class="panel-badge" id="facRateBadge">Office rate tier</span>
+          </div>
+          <div class="facility-grid" id="facilityGrid"></div>
+        </section>
+
+        <!-- Size & Restrooms -->
+        <section class="panel">
+          <div class="panel-head">
+            <h2>2. Building Area &amp; Fixtures</h2>
+            <span class="panel-badge" id="sitesBadge">1 location</span>
+          </div>
+          <div class="spec-grid">
+            <div>
+              <div class="range-top">
+                <span>Cleanable Floor Area (per site)</span>
+                <strong id="sqftDisplay">8,000 sq ft</strong>
+              </div>
+              <input id="sqftSlider" type="range" min="1500" max="40000" step="500" value="8000" aria-label="Cleanable floor area in square feet" />
+              <div class="range-scale"><span>1,500 sq ft</span><span>20,000 sq ft</span><span>40,000 sq ft</span></div>
+            </div>
+
+            <div class="stepper-row">
+              <div class="mini-step">
+                <span>Restrooms</span>
+                <div class="ctrl">
+                  <button type="button" data-cnt="restrooms" data-d="-1" aria-label="Decrease restrooms">−</button>
+                  <strong id="restroomsVal">4</strong>
+                  <button type="button" data-cnt="restrooms" data-d="1" aria-label="Increase restrooms">+</button>
+                </div>
+              </div>
+              <div class="mini-step">
+                <span>Locations</span>
+                <div class="ctrl">
+                  <button type="button" data-cnt="sites" data-d="-1" aria-label="Decrease locations">−</button>
+                  <strong id="sitesVal">1</strong>
+                  <button type="button" data-cnt="sites" data-d="1" aria-label="Increase locations">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Weekly Schedule Matrix -->
+        <section class="panel">
+          <div class="panel-head">
+            <h2>3. Service Days per Week</h2>
+            <span class="panel-badge" id="daysBadge">3 days / week</span>
+          </div>
+          <div class="day-row" id="dayRow"></div>
+          <div class="schedule-meta">
+            <span>Select exact evenings/days your building needs janitorial coverage.</span>
+            <div class="preset-links">
+              <button type="button" class="preset-chip" data-preset="1">1×/wk</button>
+              <button type="button" class="preset-chip" data-preset="3">M/W/F</button>
+              <button type="button" class="preset-chip" data-preset="5">Mon–Fri</button>
+              <button type="button" class="preset-chip" data-preset="7">Daily</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Scope & Consumables -->
+        <section class="panel">
+          <div class="panel-head">
+            <h2>4. Optional Commercial Scope &amp; Supplies</h2>
+            <span class="panel-badge" id="addCountBadge">1 selected</span>
+          </div>
+          <div class="green-banner">
+            <span>✓ Certified Green Cleaning Supplies &amp; Microfiber Protocol</span>
+            <span>$0 EXTRA (FREE)</span>
+          </div>
+          <div class="scope-grid" id="scopeGrid"></div>
+        </section>
+      </div>
+
+      <!-- Sticky Executive Proposal Panel -->
+      <aside class="panel proposal-col">
+        <div class="panel-head" style="margin-bottom:12px;">
+          <h2>Proposal Summary</h2>
+          <span class="panel-badge" id="termDiscountBadge">Standard</span>
+        </div>
+
+        <div class="term-toggle" role="group" aria-label="Agreement term">
+          <button type="button" class="term-btn active" id="termMoBtn">Month-to-Month</button>
+          <button type="button" class="term-btn" id="termYrBtn">12-Mo Term (−8%)</button>
+        </div>
+
+        <div class="chart-label">Monthly Cost Composition</div>
+        <div class="stacked-bar" aria-hidden="true">
+          <div class="seg-core" id="segCore" style="width:65%"></div>
+          <div class="seg-rest" id="segRest" style="width:20%"></div>
+          <div class="seg-add" id="segAdd" style="width:15%"></div>
+        </div>
+        <div class="legend-row">
+          <span><i style="background:#1d4ed8"></i>Core Space</span>
+          <span><i style="background:#0f172a"></i>Restrooms</span>
+          <span><i style="background:#10b981"></i>Add-Ons</span>
+        </div>
+
+        <div class="line-table" id="lineTable"></div>
+
+        <div class="grand-row">
+          <span id="grandLabel">Est. Monthly Total</span>
+          <strong id="grandTotal">$2,184</strong>
+        </div>
+
+        <button type="button" class="btn-primary" id="openProposalBtn">Request Formal Walkthrough &amp; Quote</button>
+        <button type="button" class="btn-outline" id="copyScopeBtn">Copy Executive Summary</button>
+
+        <p class="prop-note">
+          Illustrative B2B estimate prepared by <strong>NetMetric</strong>.<br />
+          On your live site, requests route to <strong>quote@austincleaning.net</strong> with zero monthly hosting fees.
+        </p>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Proposal Request Modal -->
+  <div class="modal-bg" id="propModal" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+    <div class="modal-card">
+      <div class="m-head">
+        <h3 id="pTitle">Request Formal Walk-Through Quote</h3>
+        <button type="button" class="x-btn" id="closeModal" aria-label="Close">×</button>
+      </div>
+      <p class="m-sub">Sends directly to <strong>quote@austincleaning.net</strong> (and/or Google Sheets) on your live website.</p>
+      <div class="pre-box" id="modalPre"></div>
+      <form id="b2bForm" novalidate>
+        <div class="hp" aria-hidden="true">
+          <label for="hpInput">Leave blank</label>
+          <input id="hpInput" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <div class="f-grid">
+          <input id="fCompany" type="text" placeholder="Company / Building Name" required />
+          <input id="fName" type="text" placeholder="Contact Name" required />
+          <input id="fEmail" type="email" placeholder="Work Email" required />
+          <input id="fPhone" type="tel" placeholder="Direct Phone" />
+        </div>
+        <label class="consent">
+          <input id="fConsent" type="checkbox" required />
+          <span>I agree to be contacted by Austin Professional Cleaning Services about this proposal. Demo stores zero data.</span>
+        </label>
+        <div class="err" id="fErr"></div>
+        <button type="submit" class="btn-primary">Submit Commercial Inquiry (Demo)</button>
+        <div class="ok-msg" id="fOk">Demo proposal validated! No personal data is stored or sent.</div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const HUBS = {
+      "Austin": "(512) 269-5389",
+      "Houston": "(346) 251-0317",
+      "Dallas": "(512) 269-5389",
+      "San Antonio": "(512) 269-5389"
+    };
+
+    const FACILITIES = [
+      { id: "office", name: "Corporate Office", sub: "General & suites", rate: 0.0155, minVisit: 95, hrsPer10k: 3.1, icon: `<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M8 7h4M8 11h4M8 15h4M2 21h20"/>` },
+      { id: "gym", name: "Fitness / Gym", sub: "High-touch sanitize", rate: 0.0195, minVisit: 120, hrsPer10k: 4.0, icon: `<path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/>` },
+      { id: "medical", name: "Medical / Clinic", sub: "Hospital-grade pass", rate: 0.022, minVisit: 135, hrsPer10k: 4.4, icon: `<path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="3"/>` },
+      { id: "retail", name: "Retail / Showroom", sub: "Glass & entry focus", rate: 0.0165, minVisit: 100, hrsPer10k: 3.3, icon: `<path d="M3 9l2-5h14l2 5M4 9v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9M9 21v-6h6v6"/>` },
+      { id: "multi", name: "Multi-Unit Bldg", sub: "Common areas", rate: 0.0175, minVisit: 115, hrsPer10k: 3.6, icon: `<path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01"/>` }
+    ];
+
+    const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+    const ADDONS = [
+      { id: "consumables", name: "Consumables Managed Bundle", sub: "Paper & soap • Free shipping", monthlyPerSite: 145 },
+      { id: "floor", name: "Floor Buff & Polish", sub: "Monthly VCT / tile care", monthlyPerSite: 220 },
+      { id: "glass", name: "Interior Glass & Partitions", sub: "Conference rooms & doors", monthlyPerSite: 110 },
+      { id: "carpet", name: "High-Traffic Carpet Spot", sub: "Entryways & hallways", monthlyPerSite: 130 }
+    ];
+
+    const state = {
+      hub: "Austin",
+      facilityId: "office",
+      sqft: 8000,
+      restrooms: 4,
+      sites: 1,
+      days: new Set(["Mon", "Wed", "Fri"]),
+      addons: new Set(["consumables"]),
+      annualTerm: false
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function usd(n) {
+      return "$" + Math.round(n).toLocaleString("en-US");
+    }
+
+    function toast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toast._id);
+      toast._id = setTimeout(() => t.classList.remove("show"), 2500);
+    }
+
+    function calc() {
+      const fac = FACILITIES.find((f) => f.id === state.facilityId) || FACILITIES[0];
+      const daysPerWeek = Math.max(1, state.days.size);
+      const visitsPerMo = Math.round(daysPerWeek * 4.33);
+
+      const corePerVisit = Math.max(fac.minVisit, state.sqft * fac.rate);
+      const restPerVisit = state.restrooms * 14;
+      const coreMonthly = corePerVisit * visitsPerMo * state.sites;
+      const restMonthly = restPerVisit * visitsPerMo * state.sites;
+
+      let addonsMonthly = 0;
+      const addonNames = [];
+      ADDONS.forEach((a) => {
+        if (state.addons.has(a.id)) {
+          addonsMonthly += a.monthlyPerSite * state.sites;
+          addonNames.push(a.name);
+        }
+      });
+
+      const subtotal = coreMonthly + restMonthly + addonsMonthly;
+      const discount = state.annualTerm ? subtotal * 0.08 : 0;
+      const monthly = subtotal - discount;
+      const perVisit = monthly / Math.max(1, visitsPerMo * state.sites);
+      const sqftRate = monthly / Math.max(1, state.sqft * state.sites);
+
+      const hrsPerVisit = (state.sqft / 10000) * fac.hrsPer10k + state.restrooms * 0.25;
+      const monthlyHrs = Math.round(hrsPerVisit * visitsPerMo * state.sites);
+      const crew = Math.max(1, Math.min(6, Math.ceil(hrsPerVisit / 2.2)));
+
+      return {
+        fac, daysPerWeek, visitsPerMo, coreMonthly, restMonthly, addonsMonthly,
+        addonNames, subtotal, discount, monthly, perVisit, sqftRate, monthlyHrs, crew
+      };
+    }
+
+    function buildSummary(c) {
+      const dayList = DAYS.filter((d) => state.days.has(d)).join(", ");
+      const addList = c.addonNames.length ? c.addonNames.join(", ") : "None";
+      return `APCS Commercial Proposal (Demo)
+Hub: ${state.hub} (${HUBS[state.hub]})
+Facility: ${c.fac.name} • ${state.sites} ${state.sites === 1 ? "location" : "locations"}
+Area: ${state.sqft.toLocaleString("en-US")} sq ft/site • ${state.restrooms} restrooms
+Schedule: ${dayList} (${c.visitsPerMo} visits/mo)
+Green Cleaning: Included ($0 extra)
+Add-Ons: ${addList}
+Agreement: ${state.annualTerm ? "12-Month Term (-8%)" : "Month-to-Month"}
+Est. Monthly Total: ${usd(c.monthly)} (${usd(c.perVisit)}/visit)`;
+    }
+
+    function render() {
+      // Hubs
+      document.querySelectorAll("[data-hub]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.hub === state.hub);
+      });
+      $("hubMeta").textContent = `Commercial Janitorial Proposal Builder • 4.8★ (51 reviews) • ${state.hub} Hub: ${HUBS[state.hub]}`;
+
+      // Facilities
+      $("facilityGrid").innerHTML = FACILITIES.map((f) => `
+        <button type="button" class="fac-btn ${state.facilityId === f.id ? "active" : ""}" data-fac="${f.id}">
+          <svg class="fac-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${f.icon}</svg>
+          <strong>${f.name}</strong>
+          <small>${f.sub}</small>
+        </button>
+      `).join("");
+
+      $("facilityGrid").querySelectorAll("[data-fac]").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.facilityId = b.dataset.fac;
+          render();
+        });
+      });
+
+      // Days
+      $("dayRow").innerHTML = DAYS.map((d) => `
+        <button type="button" class="day-btn ${state.days.has(d) ? "active" : ""}" data-day="${d}">${d}</button>
+      `).join("");
+
+      $("dayRow").querySelectorAll("[data-day]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const d = b.dataset.day;
+          if (state.days.has(d) && state.days.size > 1) state.days.delete(d);
+          else state.days.add(d);
+          render();
+        });
+      });
+
+      // Add-ons
+      $("scopeGrid").innerHTML = ADDONS.map((a) => {
+        const active = state.addons.has(a.id);
+        return `
+          <button type="button" class="scope-item ${active ? "active" : ""}" data-add="${a.id}">
+            <span><strong>${active ? "✓ " : ""}${a.name}</strong><small>${a.sub}</small></span>
+            <span class="scope-price">+${usd(a.monthlyPerSite * state.sites)}/mo</span>
+          </button>
+        `;
+      }).join("");
+
+      $("scopeGrid").querySelectorAll("[data-add]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const id = b.dataset.add;
+          if (state.addons.has(id)) state.addons.delete(id);
+          else state.addons.add(id);
+          render();
+        });
+      });
+
+      // Metrics & Totals
+      const c = calc();
+      $("sqftDisplay").textContent = `${state.sqft.toLocaleString("en-US")} sq ft`;
+      $("sqftSlider").value = state.sqft;
+      $("restroomsVal").textContent = state.restrooms;
+      $("sitesVal").textContent = state.sites;
+      $("facRateBadge").textContent = `${c.fac.name}`;
+      $("sitesBadge").textContent = `${state.sites} ${state.sites === 1 ? "location" : "locations"}`;
+      $("daysBadge").textContent = `${c.daysPerWeek} ${c.daysPerWeek === 1 ? "day" : "days"} / week`;
+      $("addCountBadge").textContent = `${state.addons.size} selected`;
+
+      $("kpiMonthly").textContent = usd(c.monthly);
+      $("kpiVisits").textContent = `${c.visitsPerMo} visits / mo (${c.daysPerWeek}×/wk)`;
+      $("kpiVisit").textContent = usd(c.perVisit);
+      $("kpiSqftRate").textContent = `$${c.sqftRate.toFixed(2)} / sq ft / mo`;
+      $("kpiHours").textContent = `${c.monthlyHrs} hrs`;
+      $("kpiCrew").textContent = `Recommended crew: ${c.crew} ${c.crew === 1 ? "cleaner" : "cleaners"}`;
+
+      $("termMoBtn").classList.toggle("active", !state.annualTerm);
+      $("termYrBtn").classList.toggle("active", state.annualTerm);
+      $("termDiscountBadge").textContent = state.annualTerm ? "8% Term Savings" : "Flexible";
+
+      const pCore = (c.coreMonthly / c.subtotal) * 100;
+      const pRest = (c.restMonthly / c.subtotal) * 100;
+      const pAdd = Math.max(0, 100 - pCore - pRest);
+      $("segCore").style.width = `${pCore}%`;
+      $("segRest").style.width = `${pRest}%`;
+      $("segAdd").style.width = `${pAdd}%`;
+
+      const rows = [
+        `<div class="lt-row"><span>Core janitorial (${c.fac.name})</span><strong>${usd(c.coreMonthly)}</strong></div>`,
+        `<div class="lt-row"><span>Restroom sanitization (${state.restrooms}×${state.sites})</span><strong>${usd(c.restMonthly)}</strong></div>`,
+        `<div class="lt-row"><span>Optional scope &amp; consumables</span><strong>${usd(c.addonsMonthly)}</strong></div>`,
+        `<div class="lt-row green"><span>Green cleaning protocol</span><strong>$0 Included</strong></div>`
+      ];
+      if (c.discount > 0) {
+        rows.push(`<div class="lt-row green"><span>12-Month agreement (−8%)</span><strong>−${usd(c.discount)}</strong></div>`);
+      }
+      $("lineTable").innerHTML = rows.join("");
+      $("grandLabel").textContent = state.annualTerm ? "Est. Monthly (12-Mo Term)" : "Est. Monthly Total";
+      $("grandTotal").textContent = usd(c.monthly);
+      $("modalPre").textContent = buildSummary(c);
+    }
+
+    document.querySelectorAll("[data-hub]").forEach((b) => {
+      b.addEventListener("click", () => { state.hub = b.dataset.hub; render(); });
+    });
+
+    $("sqftSlider").addEventListener("input", (e) => { state.sqft = Number(e.target.value); render(); });
+
+    document.querySelectorAll("[data-cnt]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const k = b.dataset.cnt;
+        const max = k === "sites" ? 10 : 24;
+        state[k] = Math.min(max, Math.max(1, state[k] + Number(b.dataset.d)));
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-preset]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const n = Number(b.dataset.preset);
+        if (n === 1) state.days = new Set(["Wed"]);
+        if (n === 3) state.days = new Set(["Mon", "Wed", "Fri"]);
+        if (n === 5) state.days = new Set(["Mon", "Tue", "Wed", "Thu", "Fri"]);
+        if (n === 7) state.days = new Set(DAYS);
+        render();
+      });
+    });
+
+    $("termMoBtn").addEventListener("click", () => { state.annualTerm = false; render(); });
+    $("termYrBtn").addEventListener("click", () => { state.annualTerm = true; render(); });
+
+    $("copyScopeBtn").addEventListener("click", () => {
+      const txt = buildSummary(calc());
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => toast("Executive summary copied.")).catch(() => toast("Open proposal modal to copy."));
+      } else {
+        toast("Open proposal modal to copy.");
+      }
+    });
+
+    $("openProposalBtn").addEventListener("click", () => {
+      $("fErr").textContent = "";
+      $("fOk").style.display = "none";
+      $("propModal").classList.add("open");
+    });
+
+    $("closeModal").addEventListener("click", () => $("propModal").classList.remove("open"));
+    $("propModal").addEventListener("click", (e) => { if (e.target === $("propModal")) $("propModal").classList.remove("open"); });
+
+    $("b2bForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if ($("hpInput").value.trim() !== "") return;
+      const co = $("fCompany").value.trim();
+      const nm = $("fName").value.trim();
+      const em = $("fEmail").value.trim();
+      const ok = $("fConsent").checked;
+      if (!co || !nm) { $("fErr").textContent = "Please enter your company and contact name."; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { $("fErr").textContent = "Please enter a valid work email."; return; }
+      if (!ok) { $("fErr").textContent = "Please check the consent box to proceed."; return; }
+      $("fErr").textContent = "";
+      $("fOk").style.display = "block";
+      toast("Demo commercial proposal validated!");
+    });
+
+    render();
+  </script>
+</body>
+</html>

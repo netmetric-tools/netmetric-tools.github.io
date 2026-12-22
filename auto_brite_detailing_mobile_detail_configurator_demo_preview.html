@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto Brite Detailing — Mobile Detail Configurator (Demo Preview)</title>
+  <style>
+    :root {
+      --bg: #08090c;
+      --surface: #111318;
+      --surface-2: #181b22;
+      --surface-3: #20242d;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --red: #e11d48;
+      --red-bright: #fb7185;
+      --red-soft: rgba(225, 29, 72, 0.14);
+      --red-glow: rgba(225, 29, 72, 0.36);
+      --silver: #e2e8f0;
+      --muted: #94a3b8;
+      --subtle: #64748b;
+      --cyan: #38bdf8;
+      --green: #34d399;
+      --radius: 18px;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--sans);
+      background:
+        radial-gradient(ellipse 65% 38% at 85% -5%, rgba(225, 29, 72, 0.2), transparent 60%),
+        radial-gradient(circle at 8% 18%, rgba(56, 189, 248, 0.08), transparent 36%),
+        var(--bg);
+      color: #f8fafc;
+      min-height: 100vh;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .demo-bar {
+      background: #14080c;
+      border-bottom: 1px solid rgba(225, 29, 72, 0.35);
+      color: #fecdd3;
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+    }
+
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 24px 20px 50px;
+    }
+
+    /* Showroom Header */
+    .showroom-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 22px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .speed-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--red), #9f1239);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: -0.04em;
+      box-shadow: 0 12px 28px var(--red-glow);
+      flex-shrink: 0;
+    }
+
+    .showroom-head h1 {
+      font-size: clamp(24px, 3vw, 31px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+
+    .showroom-head h1 span { color: var(--red-bright); }
+
+    .head-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .area-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .area-btn {
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .area-btn.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+      box-shadow: 0 6px 18px var(--red-glow);
+    }
+
+    /* Main Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(330px, 0.95fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: 1fr; }
+      .telemetry-col { position: static !important; }
+    }
+
+    .panel {
+      background: linear-gradient(180deg, var(--surface), #0d0f13);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .p-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .p-head h2 {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--silver);
+    }
+
+    .p-head h2 b { color: var(--red-bright); margin-right: 7px; }
+
+    .p-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* Vehicle Selector */
+    .vehicle-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .vehicle-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .veh-btn {
+      border: 1.5px solid var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .veh-btn:hover { border-color: var(--line-strong); color: #ffffff; }
+
+    .veh-btn.active {
+      border-color: var(--red);
+      background: var(--red-soft);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(225, 29, 72, 0.18);
+    }
+
+    .veh-btn svg {
+      width: 58px;
+      height: 28px;
+      stroke: currentColor;
+      margin: 0 auto 8px;
+      display: block;
+    }
+
+    .veh-btn strong { display: block; font-size: 12.5px; color: #f8fafc; }
+    .veh-btn small { display: block; font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+
+    /* Packages: Bronze / Silver / Gold */
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .pkg-grid { grid-template-columns: 1fr; }
+    }
+
+    .pkg-card {
+      text-align: left;
+      background: var(--surface-2);
+      border: 1.5px solid var(--line);
+      border-radius: 15px;
+      padding: 16px;
+      cursor: pointer;
+      color: #f8fafc;
+      transition: all 0.16s ease;
+      position: relative;
+    }
+
+    .pkg-card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+
+    .pkg-card.active {
+      border-color: var(--red);
+      background: linear-gradient(160deg, rgba(225, 29, 72, 0.16), var(--surface-2));
+      box-shadow: 0 12px 28px rgba(225, 29, 72, 0.2);
+    }
+
+    .metal-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+
+    .pkg-tier {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .pkg-price {
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .pkg-desc {
+      font-size: 11.5px;
+      color: var(--muted);
+      min-height: 34px;
+    }
+
+    .pkg-foot {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid var(--line);
+      font-size: 11px;
+      color: var(--silver);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Condition Selector */
+    .cond-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .cond-row { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .cond-btn {
+      border: 1.5px solid var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      border-radius: 11px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .cond-btn strong { display: block; font-size: 12px; color: #f8fafc; }
+    .cond-btn small { display: block; font-size: 10.5px; color: var(--red-bright); font-weight: 700; margin-top: 2px; }
+
+    .cond-btn.active {
+      border-color: var(--red);
+      background: var(--red-soft);
+    }
+
+    /* Add-On Upgrades */
+    .addon-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    @media (max-width: 580px) {
+      .addon-grid { grid-template-columns: 1fr; }
+    }
+
+    .add-tile {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 13px;
+      cursor: pointer;
+      text-align: left;
+      color: #f8fafc;
+      transition: all 0.14s ease;
+    }
+
+    .add-tile.active {
+      border-color: var(--red);
+      background: var(--red-soft);
+    }
+
+    .add-tile strong { display: block; font-size: 12.5px; }
+    .add-tile small { display: block; font-size: 11px; color: var(--muted); }
+    .add-price { font-size: 13px; font-weight: 800; color: var(--red-bright); white-space: nowrap; }
+
+    /* Telemetry Quote Card */
+    .telemetry-col {
+      position: sticky;
+      top: 18px;
+    }
+
+    .tel-card {
+      background: linear-gradient(165deg, #161820, #0c0d11);
+      border: 1px solid rgba(225, 29, 72, 0.42);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .tel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .tel-head h2 {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .live-pill {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--green);
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+
+    .hero-total {
+      background: linear-gradient(135deg, #270b14, #141720);
+      border: 1px solid rgba(225, 29, 72, 0.35);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .hero-total span {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #fda4af;
+      font-weight: 700;
+    }
+
+    .hero-total strong {
+      display: block;
+      font-size: 46px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+      margin: 4px 0;
+    }
+
+    .hero-total small { font-size: 12px; color: var(--muted); }
+
+    /* Telemetry Bars */
+    .meters {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .meter-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--silver);
+      margin-bottom: 4px;
+    }
+
+    .m-track {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .m-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--red), #f97316);
+      transition: width 0.25s ease;
+    }
+
+    .m-fill.blue { background: linear-gradient(90deg, #0ea5e9, #34d399); }
+
+    .breakdown {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 0;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+    }
+
+    .b-row { display: flex; justify-content: space-between; color: var(--muted); }
+    .b-row strong { color: #f8fafc; font-variant-numeric: tabular-nums; }
+
+    .slot-mini {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .s-btn {
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 8px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .s-btn.active {
+      border-color: var(--red);
+      background: var(--red-soft);
+      color: #ffffff;
+    }
+
+    .btn-red {
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      padding: 13px;
+      background: linear-gradient(135deg, var(--red), #be123c);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 10px 26px var(--red-glow);
+    }
+
+    .btn-red:hover { filter: brightness(1.06); }
+
+    .btn-ghost {
+      width: 100%;
+      margin-top: 8px;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--silver);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tel-foot {
+      text-align: center;
+      font-size: 10.5px;
+      color: var(--subtle);
+      margin-top: 10px;
+      line-height: 1.4;
+    }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 5, 8, 0.78);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-bg.open { display: flex; }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid rgba(225, 29, 72, 0.4);
+      border-radius: 18px;
+      max-width: 470px;
+      width: 100%;
+      padding: 22px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .m-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .m-head h3 { font-size: 18px; font-weight: 900; }
+    .x-btn { border: 0; background: none; color: var(--muted); font-size: 22px; cursor: pointer; }
+    .m-sub { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+
+    .pre-box {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      white-space: pre-wrap;
+      margin-bottom: 12px;
+    }
+
+    .f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 10px; }
+    @media (max-width: 460px) { .f-grid { grid-template-columns: 1fr; } }
+
+    .f-grid input {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      border-radius: 9px;
+      padding: 10px;
+      color: #ffffff;
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    .f-grid input:focus { border-color: var(--red); }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+    .consent {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 9px;
+    }
+
+    .consent input { margin-top: 2px; accent-color: var(--red); }
+    .err { color: #fda4af; font-size: 11.5px; min-height: 15px; margin-bottom: 8px; }
+
+    .ok-msg {
+      display: none;
+      margin-top: 10px;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: #1a0b10;
+      border: 1px solid var(--red);
+      color: #fecdd3;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 70;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    Demo preview built by NetMetric for Auto Brite Detailing • Bronze $145 / Silver $210 / Gold $310 baseline
+  </div>
+
+  <div class="wrap">
+    <header class="showroom-head">
+      <div class="brand-row">
+        <div class="speed-badge">AB</div>
+        <div>
+          <h1>Auto Brite <span>Detailing</span></h1>
+          <div class="head-sub">Driveway-to-Showroom Mobile Configurator • Open Daily 7am–9pm • (512) 521-1227</div>
+        </div>
+      </div>
+
+      <div class="area-pills" id="areaPills"></div>
+    </header>
+
+    <div class="grid">
+      <div>
+        <section class="panel">
+          <div class="p-head">
+            <h2><b>01</b> Vehicle Class</h2>
+            <span class="p-tag">Adjusts labor &amp; materials</span>
+          </div>
+          <div class="vehicle-grid" id="vehicleGrid"></div>
+        </section>
+
+        <section class="panel">
+          <div class="p-head">
+            <h2><b>02</b> Select Detail Package</h2>
+            <span class="p-tag">Based on your real Bronze / Silver / Gold menu</span>
+          </div>
+          <div class="pkg-grid" id="pkgGrid"></div>
+        </section>
+
+        <section class="panel">
+          <div class="p-head">
+            <h2><b>03</b> Vehicle Condition</h2>
+            <span class="p-tag">Transparent condition prep</span>
+          </div>
+          <div class="cond-row" id="condRow"></div>
+        </section>
+
+        <section class="panel">
+          <div class="p-head">
+            <h2><b>04</b> Protection &amp; Restoration Upgrades</h2>
+            <span class="p-tag" id="addCountTag">1 selected</span>
+          </div>
+          <div class="addon-grid" id="addonGrid"></div>
+        </section>
+      </div>
+
+      <aside class="telemetry-col">
+        <div class="tel-card">
+          <div class="tel-head">
+            <h2>Driveway Quote</h2>
+            <span class="live-pill">Instant Build</span>
+          </div>
+
+          <div class="hero-total">
+            <span id="pkgEcho">Silver Package • Sedan</span>
+            <strong id="grandTotal">$255</strong>
+            <small id="timeEcho">Est. driveway time: ~3.2 hrs • Lakeway, TX</small>
+          </div>
+
+          <div class="meters">
+            <div>
+              <div class="meter-top"><span>Exterior Gloss Level</span><strong id="glossPct">82%</strong></div>
+              <div class="m-track"><div class="m-fill" id="glossBar" style="width:82%"></div></div>
+            </div>
+            <div>
+              <div class="meter-top"><span>Paint Protection Shield</span><strong id="shieldPct">64%</strong></div>
+              <div class="m-track"><div class="m-fill blue" id="shieldBar" style="width:64%"></div></div>
+            </div>
+          </div>
+
+          <div class="breakdown" id="breakdown"></div>
+
+          <div class="p-head" style="margin-bottom:8px;">
+            <h2 style="font-size:11px;">Arrival Window (7am–9pm)</h2>
+          </div>
+          <div class="slot-mini" id="slotMini"></div>
+
+          <button type="button" class="btn-red" id="openBookBtn">Book Driveway Slot</button>
+          <button type="button" class="btn-ghost" id="copyBtn">Copy Build Sheet</button>
+
+          <p class="tel-foot">
+            Demo preview routing to <strong>AutoBriteATX@gmail.com</strong> on your live site.<br />
+            100% customizable pricing by NetMetric • Zero monthly fees.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Booking Modal -->
+  <div class="modal-bg" id="bookModal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="modal-card">
+      <div class="m-head">
+        <h3 id="mTitle">Reserve Your Mobile Detail</h3>
+        <button type="button" class="x-btn" id="closeModal" aria-label="Close">×</button>
+      </div>
+      <p class="m-sub">On your live site, requests go straight to <strong>AutoBriteATX@gmail.com</strong> and/or Google Sheets.</p>
+      <div class="pre-box" id="modalPre"></div>
+      <form id="detailForm" novalidate>
+        <div class="hp" aria-hidden="true">
+          <label for="hpBox">Leave blank</label>
+          <input id="hpBox" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <div class="f-grid">
+          <input id="cName" type="text" placeholder="Full Name" required />
+          <input id="cVehicle" type="text" placeholder="Year / Make / Model" required />
+          <input id="cEmail" type="email" placeholder="Email Address" required />
+          <input id="cPhone" type="tel" placeholder="Mobile (text updates)" />
+        </div>
+        <label class="consent">
+          <input id="cConsent" type="checkbox" required />
+          <span>I agree to be contacted by Auto Brite Detailing about this mobile booking. Demo stores zero data.</span>
+        </label>
+        <div class="err" id="fErr"></div>
+        <button type="submit" class="btn-red">Submit Booking (Demo)</button>
+        <div class="ok-msg" id="fOk">Demo validated! No personal data is stored or sent.</div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const AREAS = ["Lakeway", "Bee Cave", "Austin"];
+
+    const VEHICLES = [
+      { id: "sedan", name: "Coupe / Sedan", mult: 1.0, addHrs: 0, svg: `<path d="M4 18l3-7h10l3 7M2 18h20v4H2zM7 22v2M17 22v2" fill="none" stroke-width="1.8" stroke-linecap="round"/>` },
+      { id: "suv", name: "SUV / Crossover", mult: 1.18, addHrs: 0.6, svg: `<path d="M3 18l2-9h14l2 9M2 18h20v4H2zM6 22v2M18 22v2" fill="none" stroke-width="1.8" stroke-linecap="round"/>` },
+      { id: "truck", name: "Full-Size Truck", mult: 1.28, addHrs: 0.9, svg: `<path d="M2 18v-6h11v6M13 15h6l3 3v4H2v-4zM6 22v2M18 22v2" fill="none" stroke-width="1.8" stroke-linecap="round"/>` },
+      { id: "exotic", name: "Exotic / Luxury", mult: 1.25, addHrs: 0.7, svg: `<path d="M2 19l5-5h10l5 5v3H2zM6 22v2M18 22v2" fill="none" stroke-width="1.8" stroke-linecap="round"/>` }
+    ];
+
+    const PACKAGES = [
+      { id: "bronze", name: "Bronze", color: "#cd7f32", base: 145, hrs: 2.0, gloss: 72, shield: 45, desc: "Hand foam wash, wheels, full vacuum & interior wipe-down." },
+      { id: "silver", name: "Silver", color: "#cbd5e1", base: 210, hrs: 3.0, gloss: 84, shield: 65, desc: "Deep interior shampoo, leather care, steam & 6-mo sealant." },
+      { id: "gold", name: "Gold", color: "#facc15", base: 310, hrs: 4.5, gloss: 95, shield: 82, desc: "Full showroom reset: clay bar, iron decon, deep extraction." }
+    ];
+
+    const CONDITIONS = [
+      { id: "clean", name: "Well Kept", fee: 0, hrs: 0 },
+      { id: "daily", name: "Daily Driver", fee: 0, hrs: 0.2 },
+      { id: "pet", name: "Pet Hair / Kids", fee: 45, hrs: 0.8 },
+      { id: "heavy", name: "Heavy Mud / Sand", fee: 65, hrs: 1.0 }
+    ];
+
+    const ADDONS = [
+      { id: "ceramic", name: "Ceramic Coating Shield", sub: "Multi-year hydrophobic gloss", price: 249, hrs: 2.0, glossBoost: 6, shieldBoost: 24 },
+      { id: "paint", name: "1-Step Paint Correction", sub: "Swirl & light scratch polish", price: 185, hrs: 2.2, glossBoost: 8, shieldBoost: 8 },
+      { id: "engine", name: "Engine Bay Detail", sub: "Safe degrease & matte dress", price: 45, hrs: 0.5, glossBoost: 2, shieldBoost: 2 },
+      { id: "headlight", name: "Headlight Restoration", sub: "UV clarity & seal", price: 65, hrs: 0.6, glossBoost: 3, shieldBoost: 3 },
+      { id: "odor", name: "Ozone Odor Reset", sub: "Smoke & mildew neutralizer", price: 55, hrs: 0.6, glossBoost: 0, shieldBoost: 2 },
+      { id: "wheels", name: "Wheel Ceramic Seal", sub: "Brake-dust repellent coat", price: 75, hrs: 0.5, glossBoost: 2, shieldBoost: 8 }
+    ];
+
+    const SLOTS = ["7am – 11am", "12pm – 4pm", "5pm – 9pm"];
+
+    const state = {
+      area: "Lakeway",
+      vehicleId: "sedan",
+      pkgId: "silver",
+      condId: "daily",
+      addons: new Set(["engine"]),
+      slot: "7am – 11am"
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function usd(n) {
+      return "$" + Math.round(n).toLocaleString("en-US");
+    }
+
+    function toast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toast._id);
+      toast._id = setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
+    function calc() {
+      const veh = VEHICLES.find((v) => v.id === state.vehicleId) || VEHICLES[0];
+      const pkg = PACKAGES.find((p) => p.id === state.pkgId) || PACKAGES[1];
+      const cond = CONDITIONS.find((c) => c.id === state.condId) || CONDITIONS[0];
+
+      const pkgTotal = pkg.base * veh.mult;
+      let addTotal = 0;
+      let addHrs = 0;
+      let gloss = pkg.gloss;
+      let shield = pkg.shield;
+      const addNames = [];
+
+      ADDONS.forEach((a) => {
+        if (state.addons.has(a.id)) {
+          addTotal += a.price;
+          addHrs += a.hrs;
+          gloss += a.glossBoost;
+          shield += a.shieldBoost;
+          addNames.push(a.name);
+        }
+      });
+
+      const total = pkgTotal + cond.fee + addTotal;
+      const hrs = pkg.hrs + veh.addHrs + cond.hrs + addHrs;
+      return {
+        veh, pkg, cond, pkgTotal, addTotal, addNames, total, hrs,
+        gloss: Math.min(100, gloss), shield: Math.min(100, shield)
+      };
+    }
+
+    function buildText(c) {
+      const ext = c.addNames.length ? c.addNames.join(", ") : "None";
+      return `Auto Brite Detailing — Demo Build Sheet\nArea: ${state.area}, TX\nVehicle: ${c.veh.name}\nPackage: ${c.pkg.name} (${usd(c.pkgTotal)})\nCondition: ${c.cond.name}\nUpgrades: ${ext}\nWindow: ${state.slot}\nEst. Total: ${usd(c.total)} (~${c.hrs.toFixed(1)} hrs)`;
+    }
+
+    function render() {
+      $("areaPills").innerHTML = AREAS.map((a) => `
+        <button type="button" class="area-btn ${state.area === a ? "active" : ""}" data-area="${a}">${a}</button>
+      `).join("");
+      $("areaPills").querySelectorAll("[data-area]").forEach((b) => {
+        b.addEventListener("click", () => { state.area = b.dataset.area; render(); });
+      });
+
+      $("vehicleGrid").innerHTML = VEHICLES.map((v) => `
+        <button type="button" class="veh-btn ${state.vehicleId === v.id ? "active" : ""}" data-veh="${v.id}">
+          <svg viewBox="0 0 24 26">${v.svg}</svg>
+          <strong>${v.name}</strong>
+          <small>${v.mult === 1 ? "Base rate" : `+${Math.round((v.mult - 1) * 100)}% size`}</small>
+        </button>
+      `).join("");
+      $("vehicleGrid").querySelectorAll("[data-veh]").forEach((b) => {
+        b.addEventListener("click", () => { state.vehicleId = b.dataset.veh; render(); });
+      });
+
+      const veh = VEHICLES.find((v) => v.id === state.vehicleId) || VEHICLES[0];
+      $("pkgGrid").innerHTML = PACKAGES.map((p) => `
+        <button type="button" class="pkg-card ${state.pkgId === p.id ? "active" : ""}" data-pkg="${p.id}">
+          <div class="pkg-tier"><span class="metal-dot" style="background:${p.color}"></span>${p.name} Tier</div>
+          <div class="pkg-price">${usd(p.base * veh.mult)}</div>
+          <div class="pkg-desc">${p.desc}</div>
+          <div class="pkg-foot"><span>~${(p.hrs + veh.addHrs).toFixed(1)} hrs</span><span>${state.pkgId === p.id ? "Selected ✓" : "Choose"}</span></div>
+        </button>
+      `).join("");
+      $("pkgGrid").querySelectorAll("[data-pkg]").forEach((b) => {
+        b.addEventListener("click", () => { state.pkgId = b.dataset.pkg; render(); });
+      });
+
+      $("condRow").innerHTML = CONDITIONS.map((c) => `
+        <button type="button" class="cond-btn ${state.condId === c.id ? "active" : ""}" data-cond="${c.id}">
+          <strong>${c.name}</strong>
+          <small>${c.fee === 0 ? "Included" : `+${usd(c.fee)}`}</small>
+        </button>
+      `).join("");
+      $("condRow").querySelectorAll("[data-cond]").forEach((b) => {
+        b.addEventListener("click", () => { state.condId = b.dataset.cond; render(); });
+      });
+
+      $("addonGrid").innerHTML = ADDONS.map((a) => {
+        const active = state.addons.has(a.id);
+        return `
+          <button type="button" class="add-tile ${active ? "active" : ""}" data-add="${a.id}">
+            <span><strong>${active ? "✓ " : ""}${a.name}</strong><small>${a.sub}</small></span>
+            <span class="add-price">+${usd(a.price)}</span>
+          </button>
+        `;
+      }).join("");
+      $("addonGrid").querySelectorAll("[data-add]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const id = b.dataset.add;
+          if (state.addons.has(id)) state.addons.delete(id);
+          else state.addons.add(id);
+          render();
+        });
+      });
+
+      $("slotMini").innerHTML = SLOTS.map((s) => `
+        <button type="button" class="s-btn ${state.slot === s ? "active" : ""}" data-slot="${s}">${s}</button>
+      `).join("");
+      $("slotMini").querySelectorAll("[data-slot]").forEach((b) => {
+        b.addEventListener("click", () => { state.slot = b.dataset.slot; render(); });
+      });
+
+      const c = calc();
+      $("addCountTag").textContent = `${state.addons.size} selected`;
+      $("pkgEcho").textContent = `${c.pkg.name} Package • ${c.veh.name}`;
+      $("grandTotal").textContent = usd(c.total);
+      $("timeEcho").textContent = `Est. driveway time: ~${c.hrs.toFixed(1)} hrs • ${state.area}, TX`;
+      $("glossPct").textContent = `${c.gloss}%`;
+      $("glossBar").style.width = `${c.gloss}%`;
+      $("shieldPct").textContent = `${c.shield}%`;
+      $("shieldBar").style.width = `${c.shield}%`;
+
+      $("breakdown").innerHTML = `
+        <div class="b-row"><span>${c.pkg.name} (${c.veh.name})</span><strong>${usd(c.pkgTotal)}</strong></div>
+        <div class="b-row"><span>Condition prep (${c.cond.name})</span><strong>${c.cond.fee ? "+" + usd(c.cond.fee) : "$0"}</strong></div>
+        <div class="b-row"><span>Upgrades (${state.addons.size})</span><strong>${c.addTotal ? "+" + usd(c.addTotal) : "$0"}</strong></div>
+      `;
+      $("modalPre").textContent = buildText(c);
+    }
+
+    $("copyBtn").addEventListener("click", () => {
+      const txt = buildText(calc());
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => toast("Build sheet copied.")).catch(() => toast("Open booking modal to copy."));
+      } else toast("Open booking modal to copy.");
+    });
+
+    $("openBookBtn").addEventListener("click", () => {
+      $("fErr").textContent = "";
+      $("fOk").style.display = "none";
+      $("bookModal").classList.add("open");
+    });
+
+    $("closeModal").addEventListener("click", () => $("bookModal").classList.remove("open"));
+    $("bookModal").addEventListener("click", (e) => { if (e.target === $("bookModal")) $("bookModal").classList.remove("open"); });
+
+    $("detailForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if ($("hpBox").value.trim() !== "") return;
+      const n = $("cName").value.trim();
+      const v = $("cVehicle").value.trim();
+      const em = $("cEmail").value.trim();
+      const ok = $("cConsent").checked;
+      if (!n || !v) { $("fErr").textContent = "Please enter your name and vehicle make/model."; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { $("fErr").textContent = "Please enter a valid email address."; return; }
+      if (!ok) { $("fErr").textContent = "Please check the consent box to proceed."; return; }
+      $("fErr").textContent = "";
+      $("fOk").style.display = "block";
+      toast("Booking validated (demo)!");
+    });
+
+    render();
+  </script>
+</body>
+</html>
